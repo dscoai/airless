@@ -36,10 +36,13 @@ npm run build
 3. Enable Email/Password and Google in Authentication → Sign-in method.
 4. Create a Cloud Firestore database.
 5. Enable Storage.
-6. Copy `.env.example` to `.env.local` and fill in the six `VITE_FIREBASE_*` values.
-7. Publish the rules in `firebase/firestore.rules` from Firestore → Rules.
-8. Restart the Vite development server after changing environment variables.
+6. Copy `.env.example` to `.env.local` and fill in the six `VITE_FIREBASE_*` values for local development.
+7. Add those same six variables in Vercel → Project Settings → Environment Variables for the deployed site.
+8. Publish `firebase/firestore.rules` in Firestore → Rules and `firebase/storage.rules` in Storage → Rules.
+9. Restart the Vite development server after changing environment variables, then redeploy the Vercel project.
 
 Do not commit `.env.local`. Firebase web configuration values identify your project; keep service-account private keys and admin credentials out of the browser app and GitHub.
 
-The Firebase modules are ready for auth, feed subscriptions and post creation. The current UI remains in local preview mode until the Firebase project is configured and the live services are connected.
+New accounts are private by default. Public posts require the account owner to switch their profile to public. The signed-in feed query includes public posts and the current user’s own posts. Image uploads are limited to images up to 10 MB.
+
+The Firebase modules now include Google/email authentication, private-by-default profile creation, profile updates, a public-feed subscription, post creation, and image upload helpers. The app switches to Firestore for signed-in users once Firebase is configured. Likes, follows, comments, private messaging, Stories, Clips and moderation still need their cloud services and security rules before they are production-ready.
