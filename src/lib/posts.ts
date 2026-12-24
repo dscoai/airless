@@ -1,4 +1,4 @@
-import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp, type Unsubscribe } from "firebase/firestore";
+import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp, where, type Unsubscribe } from "firebase/firestore";
 import { db } from "./firebase";
 
 export type CloudPostInput = {
@@ -12,7 +12,7 @@ export type CloudPostInput = {
 
 export function subscribeToPublicFeed(onPosts: (posts: Array<Record<string, unknown>>) => void, onError?: (error: Error) => void): Unsubscribe {
   if (!db) throw new Error("Firebase is not configured yet.");
-  const feedQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+  const feedQuery = query(collection(db, "posts"), where("audience", "==", "Everyone"), orderBy("createdAt", "desc"));
   return onSnapshot(feedQuery, snapshot => {
     onPosts(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
   }, error => onError?.(error));
