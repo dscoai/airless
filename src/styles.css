@@ -178,3 +178,5 @@
 .more-btn{color:#252a2e}
 .composer-image svg,.composer-send svg,.icon-btn svg{stroke-width:2.3}
 @media(max-width:760px){.nav-item{padding-left:14px}.mobile-tabs svg{stroke-width:2.4}}
+
+@media(max-width:760px){.mobile-tabs button{gap:0}.mobile-tabs svg{display:none}.mobile-tabs button span{font-size:10px;font-weight:750;letter-spacing:.1px}}
