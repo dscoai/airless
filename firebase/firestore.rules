@@ -2,19 +2,36 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function ownsUser(userId) { return signedIn() && request.auth.uid == userId; }
+    function profileIsPublic(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.accountVisibility == "public";
+    }
+
     match /users/{userId} {
-      allow read: if signedIn();
-      allow create, update: if signedIn() && request.auth.uid == userId;
+      allow read: if ownsUser(userId)
+        || (signedIn() && resource.data.accountVisibility == "public");
+      allow create: if ownsUser(userId)
+        && request.resource.data.accountVisibility == "private";
+      allow update: if ownsUser(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role;
       allow delete: if false;
     }
+
     match /posts/{postId} {
-      allow read: if resource.data.audience == "Everyone"
-        || (signedIn() && resource.data.authorUid == request.auth.uid);
+      allow read: if signedIn()
+        && (resource.data.authorUid == request.auth.uid
+          || (resource.data.audience == "Everyone" && profileIsPublic(resource.data.authorUid)));
       allow create: if signedIn()
         && request.resource.data.authorUid == request.auth.uid
         && request.resource.data.text is string
-        && request.resource.data.text.size() <= 100000;
-      allow update: if signedIn() && resource.data.authorUid == request.auth.uid;
+        && request.resource.data.text.size() <= 100000
+        && request.resource.data.audience in ["Everyone", "Followers", "Close friends"]
+        && (request.resource.data.audience != "Everyone" || profileIsPublic(request.auth.uid));
+      allow update: if signedIn()
+        && resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorUid == resource.data.authorUid;
       allow delete: if signedIn() && resource.data.authorUid == request.auth.uid;
     }
   }
