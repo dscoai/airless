@@ -161,3 +161,20 @@
  .mobile-tabs button{font-size:9px}
  .mobile-create{border-radius:5px}
 }
+
+/* Icon restraint: navigation is typographic; utility glyphs stay consistent and secondary */
+.nav-item{gap:0;padding-left:14px}
+.nav-item>svg{display:none}
+.nav-item.selected{letter-spacing:.1px}
+.welcome-orb{display:none}
+.topic-icon svg,.clips-icon svg,.empty-icon svg{display:none}
+.topic-icon{width:26px;height:26px;flex-basis:26px;border-radius:2px;background:#15191d!important}
+.topic-icon.pink,.topic-icon.orange,.topic-icon.green,.topic-icon.blue{background:#15191d!important;color:#fff!important}
+.topic-icon:after{content:"";display:block;width:7px;height:7px;background:#fff;border-radius:0}
+.clips-icon{display:none}
+.empty-icon{border-radius:3px}
+.post-actions svg{stroke-width:2.35}
+.post-actions button{color:#31383d}
+.more-btn{color:#252a2e}
+.composer-image svg,.composer-send svg,.icon-btn svg{stroke-width:2.3}
+@media(max-width:760px){.nav-item{padding-left:14px}.mobile-tabs svg{stroke-width:2.4}}
